@@ -20,7 +20,8 @@ I can't really confirm as of now if THAT'S the root cause of it, but most of it 
 
 But well, I need to first write down some of the stuff I've been learning, otherwise it is not possible to explain the issue at all!
 
-Note: I have used AI on this post for some things, such as fixing my horrible syntax and grammar, generating some images to ease the comprehension of some topics, better formatting of some stuff and for myself to actively verify if I understood something when writing it. But beyond that, I wrote stuff by hand because it's fun and otherwise I wouldn't be learning anything ^^.
+Note: For learning much of the stuff here, I consulted a book I have here on my desk, "The Wireless Cookbook" by No Starch Press, and the usual google-fu. On top of this, yes, some AI, for fixing my horrible syntax and grammar, generating some images to ease the comprehension of some topics, better formatting of some stuff and for myself to actively verify if I understood something when writing it.
+But beyond that, I wrote stuff by hand because it's fun and otherwise I wouldn't be learning anything ^^.
 
 ## Bandwidth
 
@@ -411,9 +412,9 @@ This is what I found in dmesg (I anonymized the MAC addr.):
 Ok, rebooted the laptop: still, NO WiFi adapter. Then I did a cold shutdown (poweroff, disconnect power, wait for some seconds/minutes, start again). Yes, the adapter was detected again, but it instantly happened again.
 Then, this time I booted with an older kernel: same issue.
 
-## Learning to read the thread dump!
+## Learning to read the crash log!
 
-So, the thread dump clearly might have the answer (or at least a clue) of WHY my iPhone was working fine, but my laptop just kept crashing like me on a Monday without coffee just after vacation, every time it attempted to connect to the WiFi network. But I had zero idea HOW to read it, and for this a bit of clauding was going to be a bit better than just googling, so I asked Claude to teach me HOW to read it step by step and interpret it.
+So, the crash log clearly might have the answer (or at least a clue) of WHY my iPhone was working fine, but my laptop just kept crashing like me on a Monday without coffee just after vacation, every time it attempted to connect to the WiFi network. But I had zero idea HOW to read it, and for this a bit of clauding was going to be a bit better than just googling, so I asked Claude to teach me HOW to read it step by step and interpret it.
 I will now try to explain what I understood in my own words, bear with me :)
 
 ### Five questions and line fields
@@ -450,7 +451,7 @@ When looking at the dump, we can see the first error literally being stated:
 06:41:08  Failed to send MAC_CONFIG_CMD: -5   fallout
 ```
 
-Microcode here is basically the card's firmware (https://en.wikipedia.org/wiki/Firmware). The lines that come after it show the fallout, because the firmware was already dead. Then the `-5` describes a Linux error code, specifically `EIO`, which is an I/O error: https://github.com/torvalds/linux/blob/v7.2/include/uapi/asm-generic/errno-base.h#L9 The definition of `EIO` per the kernel documentation (https://docs.kernel.org/userspace-api/media/gen-errors.html):
+Microcode here is basically the card's firmware (https://en.wikipedia.org/wiki/Firmware). The lines that come after it show the fallout, because the firmware was already dead. Then the `-5` describes a Linux error code, specifically `EIO`, which is an I/O error: https://github.com/torvalds/linux/blob/v7.2/include/uapi/asm-generic/errno-base.h#L9. The definition of `EIO` per the kernel documentation (https://docs.kernel.org/userspace-api/media/gen-errors.html):
 
 > EIO: I/O error. Typically used when there are problems communicating with a hardware device. This could indicate broken or flaky hardware. It’s a ‘Something is wrong, I give up!’ type of error.
 
@@ -496,7 +497,7 @@ So far then, we can start to suspect a likely issue in the firmware. Which would
 
 #### 3. Reading the call trace
 
-The call trace shows which function called which. If you already have some troubleshooting experience with stack traces of, for example, Java in production environments, this is not so different: read from bottom to top. But my problem here was to identify WHERE to start reading. Again, I asked Claude and it told me the starting point is the request from a program. Why? Because a program can't touch the hardware directly, it has to ask the kernel to do it, and it does that with a system call (https://man7.org/linux/man-pages/man2/syscalls.2.html). Here the program is `wpa_supplicant` (the one that handles the WiFi connections), and its request enters the kernel through `__sys_sendmsg` (https://github.com/torvalds/linux/blob/v7.2/net/socket.c#L2753-L2776). That's the function of the kernel behind `sendmsg` (https://man7.org/linux/man-pages/man2/sendmsg.2.html), the system call to send a message through a socket. Via the socket, a "join this network" message is sent to the kernel. From there, each function of the kernel calls the next one, until the last one sends the command to the card. In other words:
+The call trace shows which function called which. If, like me, you have some experience troubleshooting Java stack traces in production, this is not so different: you read it from bottom to top. But my problem here was to identify WHERE to start reading. Again, I asked Claude and it told me the starting point is the request from a program. Why? Because a program can't touch the hardware directly, it has to ask the kernel to do it, and it does that with a system call (https://man7.org/linux/man-pages/man2/syscalls.2.html). Here the program is `wpa_supplicant` (the one that handles the WiFi connections), and its request enters the kernel through `__sys_sendmsg` (https://github.com/torvalds/linux/blob/v7.2/net/socket.c#L2753-L2776). That's the function of the kernel behind `sendmsg` (https://man7.org/linux/man-pages/man2/sendmsg.2.html), the system call to send a message through a socket. Via the socket, a "join this network" message is sent to the kernel. From there, each function of the kernel calls the next one, until the last one sends the command to the card. In other words:
 
 ```bash
 # Comm: the program that made the request, here wpa_supplicant
@@ -597,7 +598,7 @@ So I was asking myself: Ok, something is clearly going on in the firmware. But, 
 
 ### Looking at the ISP router
 
-I started to do some google-fu and ran into this Tuxedo article: https://www.tuxedocomputers.com/en/Infos/Help-Support/Frequently-asked-questions/I-have-problems-with-my-Wi-Fi-connection.tuxedo This part was of particular interest to me:
+I started to do some google-fu and ran into this Tuxedo article: https://www.tuxedocomputers.com/en/Infos/Help-Support/Frequently-asked-questions/I-have-problems-with-my-Wi-Fi-connection.tuxedo. This part was of particular interest to me:
 
 > Connection interruptions in the 5 GHz radio network
 >
@@ -772,7 +773,7 @@ Happy new year and happy hacking & debugging 😄🎉!
 
 ### Book
 
-* [The Wireless Cookbook, Bill Zimmerman (No Starch Press, ISBN 978-1-7185-0436-3)](https://www.penguinrandomhouse.com/books/790516/the-wireless-cookbook-by-bill-zimmerman/)
+* [The Wireless Cookbook, Bill Zimmerman (No Starch Press, ISBN 978-1-7185-0436-3)](https://nostarch.com/wireless-cookbook)
 
 ### WiFi, DFS & regulatory domains
 
