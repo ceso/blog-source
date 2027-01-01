@@ -667,6 +667,8 @@ Dec 31 16:42:23 laptop wpa_supplicant[1727]: wlp6s0: CTRL-EVENT-CHANNEL-SWITCH f
 Dec 31 16:43:04 laptop wpa_supplicant[1727]: wlp6s0: CTRL-EVENT-CHANNEL-SWITCH freq=5200 ht_enabled=1 ch_offset=-1 ch_width=160 MHz cf1=5250 cf2=0
 ```
 
+`freq` is the main channel: (5500 - 5000) / 5 = `100`, and (5200 - 5000) / 5 = `40`.
+
 Maybe something with congestion? I have usually experienced intermittency when using the laptop of my employer, especially when I'm in meetings, maybe it's related? Honestly I never debugged that issue on that one, but maybe this is the cause: the configuration of the ISP router. I need to see how it behaves with my hAP ac, but likely there will be no issues.
 
 ## Drawing a possible cause for the crashes
