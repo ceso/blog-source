@@ -49,14 +49,14 @@ $ strace -c ceso
 ------  ------  ------  -------------
  42.00    8760          learn
  20.00     100      99  break_and_fix
- 18.00       8       7  climb
+ 18.00      14      12  climb
  10.00      99          try_harder
-  6.00       3       2  der_die_das
+  6.00  314159  265358  der_die_das
   3.99       1          rtfm
   0.01     404     404  sleep
   0.00       0          give_up
 ------  ------  ------  -------------
-100.00    9375     512  total
+100.00  323537  265873  total
 
 $ lsof -c learn | awk '{print $3,$4,$NF}'
 USER FD NAME
