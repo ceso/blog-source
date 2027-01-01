@@ -14,13 +14,13 @@ toc: true
 
 I'm writing this while thousands of lights simultaneously kiss the sky, these are the last moments of 2026, well, wait... no, by the time you are reading this it's already 2027, well, whatever. So, the thing is that last year (31.12.2026), I was deploying my homelab network composed of a number of different MikroTik devices. Everything seemed fine: routing, DHCP, firewall, internet access, WiFi... WiFi? Ja... it worked on my phone, but the moment I connected my laptop: BOOM. The connection started a loop of connect/disconnect that ended up with the wireless interface completely absent in Linux, as if it just disappeared.
 
-Long story short: It seems that my AP selected and announced a combination of Channel Bandwidth + Extension Channel (5 GHz), which wasn't supported by my Intel AX200 network card. And likely due to a bug in the firmware, instead of failing it just ended up in a loop until it crashed, yikes.
+Long story short: It seems that my AP selected and announced a combination of Channel Bandwidth + Extension Channel (5 GHz), which wasn't supported by my Intel AX200 network card. And likely due to a bug in the firmware, instead of reporting it, it just ended up in a loop until it crashed, yikes.
 
 I can't really confirm as of now if THAT'S the root cause of it, but most of it so far has been only learning, especially with all of this WiFi mumbo jumbo. I have barely played around with WiFi stuff, so ja... lots of new stuff for me! And much of it, to be honest, I found quite confusing, so ey! Nothing better than writing it down as a post, so that I can actually fully understand it, cool beginning of 2027!
 
 But well, I need to first write down some of the stuff I've been learning, otherwise it is not possible to explain the issue at all!
 
-Note: For learning much of the stuff here, I consulted a book I have here on my desk, "The Wireless Cookbook" by No Starch Press, and the usual google-fu. On top of this, yes, some AI, for fixing my horrible syntax and grammar, generating some images to ease the comprehension of some topics, better formatting of some stuff and for myself to actively verify if I understood something when writing it.
+Note: For learning much of the stuff here, I consulted a book I have here on my desk, "The Wireless Cookbook" by No Starch Press, and the usual google-fu. On top of this, yes, some AI, for fixing my horrors of syntax and grammar, generating some images to ease the comprehension of some topics, better formatting of some stuff and for myself to actively verify if I understood something when writing it.
 But beyond that, I wrote stuff by hand because it's fun and otherwise I wouldn't be learning anything ^^.
 
 ## Bandwidth
@@ -429,10 +429,7 @@ It's useful to start by asking the following questions:
 
 Additionally, we need to understand the format of the lines in the kernel log:
 
-```bash
-[Thu Dec 31 06:41:07 2026] iwlwifi 0000:06:00.0: Microcode SW error detected.
-  └ when                    └ driver └ device     └ message
-```
+{{< image src="/images/blog/wifi_dfs_linux/kernel_log_line.png" alt="[Thu Dec 31 06:41:07 2026] iwlwifi 0000:06:00.0: Microcode SW error detected. (when, driver, device and message)" position="center" style="border-radius: 8px;" >}}
 
 And with this, we already have the answer to question 2:
 
@@ -674,7 +671,7 @@ Maybe something with congestion? I have usually experienced intermittency when u
 
 ## Drawing a possible cause for the crashes
 
-I kept reading some things, trying to understand others, and also asked another friend of mine if he might have a clue or experience with it. He right away said: firmware. But one thing of interest he pointed out to me was to check the `regdb` of my laptop, which I did, and there was something interesting as well:
+I kept reading some things, trying to understand others, and also asked another friend of mine if he might have a clue or experience with it. He right away said: firmware. But one thing of interest he pointed out to me was to check the `regdb` (regulatory database) of my laptop, which I did, and there was something interesting as well:
 
 ```bash
 iw reg get                                                                                                                              (07:10:31 CET)
@@ -722,24 +719,14 @@ country EU: DFS-UNSET
 
 The fields of this output are as follows:
 
+{{< image src="/images/blog/wifi_dfs_linux/regdb_fields.png" alt="The fields of a regdb line, explained one by one" position="center" style="border-radius: 8px;" >}}
+
+Some extra notes about them:
+
 ```bash
 # global: the rules of the country (DE), from the regdb of Linux
 # phy#0 (self-managed): the rules of the card itself, the ones my AX200 really uses
 # DFS-ETSI: which DFS rules apply, ETSI are the European ones (UNSET: not specified)
-
-(5630 - 5650 @ 160), (6, 22), (0 ms), DFS, AUTO-BW, NO-HT40PLUS, NO-320MHZ, PASSIVE-SCAN
- │      │      │      │  │     │      │    │        │            │          └ can only listen, it can't be the first one to transmit
- │      │      │      │  │     │      │    │        │            └ 320 MHz is NOT allowed
- │      │      │      │  │     │      │    │        └ 40 MHz with the extension channel above is NOT allowed
- │      │      │      │  │     │      │    └ can be joined with the ranges next to it to make a wider channel
- │      │      │      │  │     │      └ shared with radars, DFS is mandatory
- │      │      │      │  │     └ time listening for radars before using the channel (our old friend -> CAC)
- │      │      │      │  └ max transmit power (dBm)
- │      │      │      └ max antenna gain (dBi)
- │      │      └ max channel bandwidth in MHz
- │      └ where the channel ends, in MHz (so the center is 5640 = channel 128)
- └ where the channel starts, in MHz
-
 # 0 ms doesn't mean "no check", it means the default time is used
 #   https://github.com/torvalds/linux/blob/v7.2/include/uapi/linux/nl80211.h#L4887-L4895
 # N/A: not specified
