@@ -3,7 +3,7 @@ date: 2020-05-14
 tags: ["linux", "htb-medium", "rce", "python", "code-analysis", "web", "ssh"]
 categories: ["Hack the Box"]
 title: "Hack The Box - Obscurity"
-images: ["https://ceso.github.io/images/htb/obscurity/obscurity-header.png"]
+images: ["https://onikenaz.ovh/images/htb/obscurity/obscurity-header.png"]
 description: "My write-up / walkthrough for Obscurity from Hack The Box."
 toc: true
 aliases: ["/hack-the-box/obscurity/"]
@@ -13,7 +13,7 @@ aliases: ["/hack-the-box/obscurity/"]
 
 ## Quick Summary
 
-Well, the last months I have been really away from doing write-ups, specifically due to being full focused on my OSCP which I still can't belive I passed!! I did an extensive write up about my experience going through it, if you still haven't read it [you can click here to go to it](https://ceso.github.io/posts/2020/04/a-journey-in-the-dark-an-adventures-tale-towards-oscp/)
+Well, the last months I have been really away from doing write-ups, specifically due to being full focused on my OSCP which I still can't belive I passed!! I did an extensive write up about my experience going through it, if you still haven't read it [you can click here to go to it](https://onikenaz.ovh/posts/2020/ajourneyinthedark/)
 
 I have more machines to do a write-up of, for example some of them are Postman, Traverxec, Mango, SolidState, OpenAdmin, Chatter Box among others, but well...I will try to do them as my time allows me hehe.
 

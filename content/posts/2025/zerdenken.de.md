@@ -4,7 +4,7 @@ tags: ["blog", "language", "deutsch", "learning", "tryharder"]
 categories: ["writing"]
 title: "Zerdenken"
 description: "Eine kleine Meinung"
-images: ["https://ceso.github.io/images/blog/general/zerdenken.png"]
+images: ["https://onikenaz.ovh/images/blog/general/zerdenken.png"]
 toc: false
 ---
 

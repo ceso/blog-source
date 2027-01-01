@@ -4,7 +4,7 @@ tags: ["blog", "language", "swedish", "learning", "tryharder"]
 categories: ["blogging"]
 title: "Hur jag är lär mig svenska"
 description: "Ett kort berättelse om hur jag lär mig svenska"
-images: ["https://ceso.github.io/images/blog/general/larsvenska.png"]
+images: ["https://onikenaz.ovh/images/blog/general/larsvenska.png"]
 toc: true
 ---
 

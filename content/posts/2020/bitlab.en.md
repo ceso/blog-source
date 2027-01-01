@@ -3,7 +3,7 @@ date: 2020-01-11
 tags: ["linux", "htb-medium", "php", "rce", "git", "web", "ssh", "sudo"]
 categories: ["Hack the Box"]
 title: "Hack The Box - Bitlab"
-images: ["https://ceso.github.io/images/htb/bitlab/bitlab-header.jpg"]
+images: ["https://onikenaz.ovh/images/htb/bitlab/bitlab-header.png"]
 description: "My write-up / walkthrough for Bitlab from Hack The Box."
 toc: true
 aliases: ["/hack-the-box/bitlab/"]

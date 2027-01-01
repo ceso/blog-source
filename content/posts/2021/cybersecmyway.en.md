@@ -3,7 +3,7 @@ tags: ["blog","thoughts","cybersecurity","learning"]
 categories: ["blogging"]
 date: 2021-02-14
 title: "Q3liZXJzZWMgbXkgd2F 5IC0gUGFydCAxCg=="
-images: ["https://ceso.github.io/images/blog/cybersecmyway/banner.jpg"]
+images: ["https://onikenaz.ovh/images/blog/cybersecmyway/banner.jpg"]
 toc: true
 aliases: ["/posts/2021/02/q3lizxjzzwmgbxkgd2f5ic0gugfydcaxcg/"]
 description: "An insight about how I'm learning Cybersec"
@@ -13,7 +13,7 @@ description: "An insight about how I'm learning Cybersec"
 
 Lot of things have happend since the last time I posted something here, such as moving back to my country at the middle of last year to also stopping studying for some months due prioritizing my mental health (2020 was a bitch to all of us). 
 
-***I already talked a bit about my background and how I started to study Cybersec in my prior post related to [my experience with OSCP](https://ceso.github.io/posts/2020/04/a-journey-in-the-dark-an-adventures-tale-towards-oscp/), you can go there and read about it if you want, but I will repeat some stuff here.***
+***I already talked a bit about my background and how I started to study Cybersec in my prior post related to [my experience with OSCP](https://onikenaz.ovh/posts/2020/ajourneyinthedark/), you can go there and read about it if you want, but I will repeat some stuff here.***
 
 Well! This post will be an insight about how I'm learning Cybersec, at the moment, tools I use, channels Im watching, how I'm practicing, etc, said all of this...let's jump in!
 
@@ -108,7 +108,7 @@ Well, as i said about the goals, I know I want to get better a WebApp pentesting
 - Watching some well-known hackers in the community such as [STÖK](https://www.youtube.com/channel/UCQN2DsjnYH60SFBIA6IkNwg), [John Hammond](https://www.youtube.com/user/RootOfTheNull), [The Cyber Mentor](https://www.youtube.com/channel/UC0ArlFuFYMpEewyRBzdLHiw), among others.
 - Once in a while I read some chapter of [The Web Application Hacker's Handbook 2nd Ed](https://www.amazon.com/Web-Application-Hackers-Handbook-Exploiting/dp/1118026470).
 - I read and sometimes look up back at some chapters/links to reports in the book [Real-World Bug Hunting](https://www.amazon.com/Real-World-Bug-Hunting-Field-Hacking/dp/1593278616).
-- I read blog articles from bug hunters, such as this serie about [Bug Hunting Methodology](https://blog.usejournal.com/bug-hunting-methodology-part-1-91295b2d2066). You can find more [Hacking resources as this one in this post of mine](https://ceso.github.io/posts/2020/12/hacking-resources/)
+- I read blog articles from bug hunters, such as this serie about [Bug Hunting Methodology](https://blog.usejournal.com/bug-hunting-methodology-part-1-91295b2d2066). You can find more [Hacking resources as this one in this post of mine](https://onikenaz.ovh/resources/)
 - I was playing with HTB until I moved back to my country, but I do not have a way to pay the subscription at the moment (also I don't like the latency of the free account), once I have a way to get the VIP account back, I will start playing with it (and so the write-ups will come again!). On top of this, I think I will start playing with the [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/), and the [OWASP NodeGoat](https://github.com/OWASP/NodeGoat) (If start playing with any of those, I will start to do live streamings of me playing with them :D).
 Another Lab I want to play with (and also will do live streams) is [Kubernetes-Goat by madhuakula](https://github.com/madhuakula/kubernetes-goat) which is an intentionally vulnerable Kubernets cluster (and this one, goes quite hand-in-hand with my possible duties at my current workplace. More than I might go after [CKA](https://www.cncf.io/certification/cka/) as it is something I was advised to do at work, and also a pre-requisite to take the [CKS](https://www.cncf.io/certification/cks/)).
 - And last, I play around with Bug Bountie Programs in [Hacker1](https://hackerone.com/) and [Intigriti](https://www.intigriti.com/). So far I haven't found anything, but what matters for me at the moment is not to get money, is to enjoy the process of learning, if I keep looking at programs (basically learning new techniques and applying them, sharping my eyes, my methdology, etc) the day I report a bounty will come alone, to have fun is the most important part :D.

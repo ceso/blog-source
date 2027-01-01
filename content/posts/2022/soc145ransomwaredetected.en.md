@@ -3,7 +3,7 @@ date: 2022-06-24
 tags: ["letsdefend", "soc", "blue-team", "ransomware", "ctf"]
 categories: ["Lets Defend"]
 title: "SOC145 - Ransomware Detected"
-images: ["https://ceso.github.io/images/letsdefend/soc145/letsdefend-socialv2.png"]
+images: ["https://onikenaz.ovh/images/letsdefend/soc145/letsdefend-socialv2.png"]
 description: "My write-up/walkthrough for SOC-145 from Lets Defend."
 toc: true
 ---

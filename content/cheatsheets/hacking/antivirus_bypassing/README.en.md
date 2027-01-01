@@ -7,7 +7,7 @@ type: wiki
 ---
 
 Antivirus tend to flag malware by Signature/Heuristics detection, we could bypass these throughout certain techniques
-For more details, look up into the [Exploit Development/Reversing/AV|EDR Bypass](https://ceso.github.io/2020/12/hacking-resources/#exploit-developmentreversingAV|EDR Bypass) Section on the resources part of my blog.
+For more details, look up into the [Exploit Development/Reversing/AV|EDR Bypass](https://onikenaz.ovh/resources/exploit_development/reversing_bypasses/) Section on the resources part of my blog.
 
 -----------------------------
 

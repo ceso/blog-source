@@ -2,7 +2,7 @@
 date: 2021-03-07
 tags: ["blog", "hacking", "learning", "cybersecurity", "videos", "aws", "streaming", "presentations"]
 title: "My Videos"
-images: ["https://ceso.github.io/images/cheatsheet/banner.jpg"]
+images: ["https://onikenaz.ovh/images/cheatsheet/banner.jpg"]
 description: "A compilation of videos from Presentations/Live Streamings given by me"
 toc: true
 type: posts
@@ -18,7 +18,7 @@ A compilation of videos from Presentations/Live Streamings given by me.
 ## Simulation of OSCP with Hack The Box and VulnHub machines
 Apr 11, 2020
 
-Live streaming I did of a simulation of the OSCP Exam with HTB Machines + a Vulnhub machine (BOF), this is video is complemented with my post [A Journey in the Dark - An adventure's tale towards OSCP](https://ceso.github.io/posts/2020/04/a-journey-in-the-dark-an-adventures-tale-towards-oscp/)
+Live streaming I did of a simulation of the OSCP Exam with HTB Machines + a Vulnhub machine (BOF), this is video is complemented with my post [A Journey in the Dark - An adventure's tale towards OSCP](https://onikenaz.ovh/posts/2020/ajourneyinthedark/)
 
 {{< youtube FwZc6JigIcE >}}
 

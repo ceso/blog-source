@@ -4,7 +4,7 @@ tags: ["blog", "osep", "hacking", "thoughts", "infosec", "tryharder"]
 categories: ["blogging"]
 title: "Three is Company: My adventure getting OSEP towards landing OSCE3 "
 description: "A little storytelling about my adventures into getting OSEP"
-images: ["https://ceso.github.io/images/blog/osep/"]
+images: ["https://onikenaz.ovh/images/blog/osep/osep_banner.png"]
 toc: true
 ---
 
@@ -139,7 +139,7 @@ Regardless the rest of the structure, is pretty self-explanatory, for example in
 
 I had until the 21 of Jan. circa at 16:45 GMT-3 to send my report, I sent it at 16:15 GMT-3 (some minutes more/some minutes less), and this was extremely tiring to write it as well, I run into some issue with LaTeX, for example, shellcode went outside of the margins and it broke either the format or the generation as it were long lines, I just ended up putting a new line, clarifying this issue and a screenshot of the correct code of the ones I inserted a new line for not getting the format/generation broken.
 
-As I did with OSCP I did my report using Markdown and converted it to pdf with pandoc ([you can read more about it here](https://ceso.github.io/posts/2020/04/a-journey-in-the-dark-an-adventures-tale-towards-oscp/#10---the-report)), also leveraged [a template by noraj](https://github.com/noraj/OSCP-Exam-Report-Template-Markdown/blob/master/src/OSEP-exam-report-template_OS_v1.md), but I didn't like the format it has (still not an issue from him, he just based it 1:1 in the one given by Offsec as an example), for me it was unnatural, the way stuff is structured feels like breaking the flow of the attack and places subjects in an inconvenient way making it confusing/hard to follow properly for this reason, I took his template and re-wrote it in my terms to reflect what I actually felt was a more natural way to follow the attack as it happened.
+As I did with OSCP I did my report using Markdown and converted it to pdf with pandoc ([you can read more about it here](https://onikenaz.ovh/posts/2020/ajourneyinthedark/#10---the-report)), also leveraged [a template by noraj](https://github.com/noraj/OSCP-Exam-Report-Template-Markdown/blob/master/src/OSEP-exam-report-template_OS_v1.md), but I didn't like the format it has (still not an issue from him, he just based it 1:1 in the one given by Offsec as an example), for me it was unnatural, the way stuff is structured feels like breaking the flow of the attack and places subjects in an inconvenient way making it confusing/hard to follow properly for this reason, I took his template and re-wrote it in my terms to reflect what I actually felt was a more natural way to follow the attack as it happened.
 
 The .md template I modified you can found it here:
 
@@ -160,8 +160,8 @@ Even if I didn't manage to compromise the objectives, I still spent some time on
 I have leveraged a LOT my previous cheatsheet from OSCP, I have been updating it throughout the entire duration of the PEN-300 as I went learning new stuff, on top of this something I did at some moment was to put under another page links to resources so stuff wasn't that much bunched as it was (and still is, a lot of different stuff together lol), **FROM THE RESOURCES SECTION OF MY BLOG I SPECIALLY USED LINKS I PUT IN 2 SUBSECTIONS A LOTTT, ALL THE TIME DURING THE COURSE AND AS THROUGH THE EXAM, THIS ONES ARE:**
 
 ```textinfo
-https://ceso.github.io/posts/2020/12/hacking-resources/#red-team
-https://ceso.github.io/posts/2020/12/hacking-resources/#exploit-developmentreversingavedr-bypass
+https://onikenaz.ovh/resources/red_team/
+https://onikenaz.ovh/resources/exploit_development/reversing_bypasses/
 ```
 
 ## 111: A last tip and a trip to the future
@@ -173,6 +173,6 @@ Now about what the future holds...a few days after knowing I passed OSEP, I alre
 
 {{< image src="/images/blog/osep/we-wants-it-we-needs-it.jpg" position="center" style="border-radius: 8px;" >}}
 
-And beyond Offsec, I also would like to learn more about Evasion, specifically start poking into EDR/XDR evasion which read/watched a bit, looks awesome but didn't play around. The same thing goes for doing Malware Analysis which I found out for example [this course](https://samsclass.info/126/126_F21.shtml) (more resources again, into the [resources section of my blog](https://ceso.github.io/posts/2020/12/hacking-resources/)).
+And beyond Offsec, I also would like to learn more about Evasion, specifically start poking into EDR/XDR evasion which read/watched a bit, looks awesome but didn't play around. The same thing goes for doing Malware Analysis which I found out for example [this course](https://samsclass.info/126/126_F21.shtml) (more resources again, into the [resources section of my blog](https://onikenaz.ovh/resources/)).
 
 Said all of this, again thanks for reading if you did, hope you didn't suffer THAT much by doing it, and: keep learning!!!

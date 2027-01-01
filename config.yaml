@@ -2,8 +2,8 @@ baseURL: https://onikenaz.ovh/
 publishDir: ceso.github.io
 buildDrafts: false
 enableRobotsTXT: false
-enableEmoji: false
-languageCode: en-gb
+enableEmoji: true
+locale: en-gb
 theme: "smigle-lagom"
 title: Ceso Adventures
 
@@ -83,8 +83,11 @@ params:
       url: https://twitch.tv/0xc350
 
   # Post navigation options
-  # disable-javascript.org custom message (HTML file path relative to project root)
-  disableJsMessageFile: "static/files/disable-javascript.html"
+  # Nag that tells visitors to NOT use JavaScript, disabled by default in the theme
+  javascriptNag:
+    enabled: true
+    # Custom message (HTML file path relative to project root)
+    messageFile: "static/files/disable-javascript.html"
 
   post_nav:
     enabled: true  # Enable/disable previous/next navigation

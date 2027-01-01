@@ -3,7 +3,7 @@ tags: ["blog","thoughts"]
 categories: ["blogging"]
 date: "2019-12-22"
 title: "shutdown -r now"
-images: ["https://ceso.github.io/images/site/cuervos-cerro.jpg"]
+images: ["https://onikenaz.ovh/images/site/cuervos-cerro.jpg"]
 description: "Some end of year reflexions about where I'm and where I want to go in the future."
 ---
 

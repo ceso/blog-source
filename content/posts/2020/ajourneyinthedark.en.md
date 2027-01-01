@@ -4,7 +4,7 @@ tags: ["blog", "oscp", "hacking", "thoughts"]
 categories: ["blogging"]
 title: "A Journey in the Dark - An adventure's tale towards OSCP"
 description: "A tale about my adventures into OSCP"
-images: ["https://ceso.github.io/images/blog/oscp/oscp_banner.png"]
+images: ["https://onikenaz.ovh/images/blog/oscp/oscp_banner.png"]
 toc: true
 ---
 
@@ -30,7 +30,7 @@ I don't hold any kind of degree most than High School. I started university but 
 
 ## 001: My preparation
 
-I always felt attracted to security but never felt confident to actually start learning about it, until November of last year that Mauri just made me make my mind. From this I started playing a bit in Hack The Box, all the time using hints, watching [Ippsec videos](https://ippsec.rocks/) or learning new stuff by reading machine write-ups by [0xrick](0xrick.github.io/) and by [0xdf](0xdf.gitlab.io/).
+I always felt attracted to security but never felt confident to actually start learning about it, until November of last year that Mauri just made me make my mind. From this I started playing a bit in Hack The Box, all the time using hints, watching [Ippsec videos](https://ippsec.rocks/) or learning new stuff by reading machine write-ups by [0xrick](https://0xrick.github.io/) and by [0xdf](https://0xdf.gitlab.io/).
 I did (in this order): Postman, Traverxec, Lame, Bitlab, Bashed, Obscurity, Mango, AI and Craft (first one without hints), tried to do OpenAdmin but was unable to get the second user without hints, I decided I did not want to read more hints, so just put it for later (after PWK was pretty easy :D).
 
 I got 90 days and my lab time started the 5th of January, my way of approaching it was:
@@ -97,7 +97,7 @@ Finally, the 2020/04/11 I started doing a livestream on youtube, and ended rooti
 When I started my notes were pure shit, I'm sure they still are, but are way better than what they were before. For taking/keeping notes through all the PWK and OSCP, I used Cherrytree, I started with [this template](https://411hall.github.io/assets/files/CTF_template.ctb), but as I moved forward and my own methodology started to develop I modified some stuff, the result was having this template:
 
 ```console
-https://ceso.github.io/files/oscp/template_pwk.ctb
+https://onikenaz.ovh/files/oscp/template_pwk.ctb
 ```
 
 **Note:** Something I didn't know during the exam, is that in the past some pepole has lost their notes of Cherrytree because the files got corrupted, then they were unable to  prepare their reports, my advice then is, maybe start with Cherrytree, and as time moves on, switch to some another tool for notetaking, such as [joplin](https://joplinapp.org/) or [Notion](https://notion.so/) to mention two examples, you will already have some methodology developed or starting to, so it will be easier to create a template adapted to yourself.
@@ -148,7 +148,7 @@ Talking a bit on the official chat of HTB, I was told that all the community thi
 
 ## 101: Cheatsheet
 
-Something that I found really helpful during the exam, is the [cheatsheet](https://ceso.github.io/posts/2020/04/hacking/oscp-cheatsheet/) I made along the course as also all the different resources I normally tend to go looking for some references stuff (for example PayloadAllTheThings), you can find a direct link to my Cheatsheet always in the upper right corner of the blog.
+Something that I found really helpful during the exam, is the [cheatsheet](https://onikenaz.ovh/cheatsheets/hacking/) I made along the course as also all the different resources I normally tend to go looking for some references stuff (for example PayloadAllTheThings), you can find a direct link to my Cheatsheet always in the upper right corner of the blog.
 
 Take cheatsheets from other people, start figuring out what stuff is the one you use the more, what's helpfull, what is granted you will not remember, try to develop your own as you progress to the labs, it is really helpfull and also helps to "solidify" more the stuff in your mind.
 

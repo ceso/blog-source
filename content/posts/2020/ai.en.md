@@ -3,7 +3,7 @@ date: 2020-02-07
 tags: ["htb-medium", "linux", "sqli", "jwdp"]
 categories: ["Hack the Box"]
 title: "Hack The Box - AI"
-images: ["https://ceso.github.io/images/htb/ai/ai-header.jpg"]
+images: ["https://onikenaz.ovh/images/htb/ai/ai-header.jpg"]
 description: "My write-up / walkthrough for AI from Hack The Box."
 toc: true
 aliases: ["/hack-the-box/ai/"]

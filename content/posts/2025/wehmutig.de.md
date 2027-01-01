@@ -4,7 +4,7 @@ tags: ["blog", "language", "deutsch", "learning", "tryharder"]
 categories: ["writing"]
 title: "Wehmütig"
 description: "Donner und Blitz"
-images: ["https://ceso.github.io/images/blog/general/wehmutig.png"]
+images: ["https://onikenaz.ovh/images/blog/general/wehmutig.png"]
 toc: false
 ---
 
