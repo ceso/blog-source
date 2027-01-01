@@ -1,5 +1,5 @@
 ---
-date: 2020-05-14
+date: 2020-05-14T00:35:26+02:00
 tags: ["linux", "htb-medium", "rce", "python", "code-analysis", "web", "ssh"]
 categories: ["Hack the Box"]
 title: "Hack The Box - Obscurity"

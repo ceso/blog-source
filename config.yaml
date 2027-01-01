@@ -4,6 +4,7 @@ buildDrafts: false
 enableRobotsTXT: false
 enableEmoji: true
 locale: en-gb
+timeZone: Europe/Berlin
 theme: "smigle-lagom"
 title: Ceso Adventures
 
@@ -62,6 +63,7 @@ params:
     - posts
   # Date format configurations
   dateFmt: "2006-01-02"
+  timeFmt: "15:04"
   abbrDateFmt: "Jan 2"
 
   # TODO: Remove the need of this since is already built-in in the smigle-lagom

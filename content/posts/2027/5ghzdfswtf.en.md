@@ -1,5 +1,5 @@
 ---
-date: 2027-01-01
+date: 2027-01-01T08:13:44+01:00
 tags: ["wifi", "networking", "linux", "mikrotik", "dfs"]
 categories: ["Networking"]
 title: "Of Fireworks, WiFi, Radars and... WTFFFFF"

@@ -1,5 +1,5 @@
 ---
-date: 2022-06-24
+date: 2022-06-24T02:42:30-03:00
 tags: ["letsdefend", "soc", "blue-team", "ransomware", "ctf"]
 categories: ["Lets Defend"]
 title: "SOC145 - Ransomware Detected"

@@ -1,5 +1,5 @@
 ---
-date: 2022-04-09
+date: 2022-04-09T03:15:29-03:00
 tags: ["blog", "language", "swedish", "learning", "tryharder"]
 categories: ["blogging"]
 title: "Hur jag är lär mig svenska"

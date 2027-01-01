@@ -1,5 +1,5 @@
 ---
-date: 2025-06-07
+date: 2025-06-07T02:39:18+02:00
 tags: ["blog", "language", "deutsch", "learning", "tryharder"]
 categories: ["writing"]
 title: "Zerdenken"

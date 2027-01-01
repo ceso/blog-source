@@ -1,5 +1,5 @@
 ---
-date: 2022-01-25
+date: 2022-01-25T20:43:33-03:00
 tags: ["blog", "osep", "hacking", "thoughts", "infosec", "tryharder"]
 categories: ["blogging"]
 title: "Three is Company: My adventure getting OSEP towards landing OSCE3 "

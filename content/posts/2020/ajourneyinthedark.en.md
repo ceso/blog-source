@@ -1,5 +1,5 @@
 ---
-date: 2020-04-27
+date: 2020-04-27T02:20:59+02:00
 tags: ["blog", "oscp", "hacking", "thoughts"]
 categories: ["blogging"]
 title: "A Journey in the Dark - An adventure's tale towards OSCP"

@@ -1,7 +1,7 @@
 ---
 tags: ["blog","thoughts","cybersecurity","learning"]
 categories: ["blogging"]
-date: 2021-02-14
+date: 2021-02-14T22:34:13-03:00
 title: "Q3liZXJzZWMgbXkgd2F 5IC0gUGFydCAxCg=="
 images: ["https://onikenaz.ovh/images/blog/cybersecmyway/banner.jpg"]
 toc: true
