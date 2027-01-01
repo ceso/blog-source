@@ -474,7 +474,7 @@ BUT, still not so helpful for me yet. It still seemed cryptic and I had zero ide
 
 > **`MAC`**: Medium Access Control. The medium is what everybody shares to transmit: in WiFi, the air. If two devices talk at the same time on the same channel, they interfere with each other, so somebody has to control who talks and when. That's the job of the MAC: it listens if the channel is free, waits for its turn, sends, and if no confirmation comes back, sends again. The MAC address only takes its name from here: it's the address that this layer uses to know who each message is from and who it's for. (Source: [MAC](https://en.wikipedia.org/wiki/Medium_access_control))
 >
-> **`LMAC` / `UMAC`**: The firmware splits the job of the MAC in two. The LMAC (lower MAC) does the urgent part, what I just described: listening, waiting for its turn and sending, all in microseconds. The UMAC (upper MAC) does the part that can wait a bit more, such as managing the connection with the AP. (Source: [Nordic](https://developer.nordicsemi.com/nRF_Connect_SDK/doc-legacy/latest/nrfxlib/nrf_wifi/doc/layers/overview.html))
+> **`LMAC` / `UMAC`**: The firmware splits the job of the MAC in two. The LMAC (lower MAC) does the urgent part, what I just described: listening, waiting for its turn and sending, all in microseconds. The UMAC (upper MAC) does the part that can wait a bit more, such as managing the connection with the AP. (Source: [Mango 802.11](https://support.mangocomm.com/docs/wlan-user-guide-v2/mac/index.html))
 >
 > **`NMI`**: Non-Maskable Interrupt. An interrupt is a signal that tells a processor "stop what you are doing and look at this". Many can be ignored for a while ("masked"), but this one can't, so it's used for serious errors. (Source: [NMI](https://en.wikipedia.org/wiki/Non-maskable_interrupt))
 >
@@ -633,6 +633,12 @@ Each letter is a 20 MHz channel: `C` is the control (main) channel and each `e` 
 * `eeCe`: Main channel 44 (5220 MHz), extension channels: 36, 40 and 48
 * `eeeC`: Main channel 48 (5240 MHz), extension channels: 36, 40 and 44
 
+And if the channel is only 40 MHz wide (`20/40mhz`), there are just 2 letters:
+
+* `XX`: The AP automatically selects which one is the main channel
+* `Ce`: The extension channel is above the main one. For example: main channel 36 (5180 MHz), extension channel: 40
+* `eC`: The extension channel is below the main one. For example: main channel 40 (5200 MHz), extension channel: 36
+
 The number in between ( ) is the center frequency of the main channel, and it's what you set as `frequency` in the MikroTik. It comes from: 5000 + (channel * 5), so for channel 36: 5000 + (36 * 5) = 5180 MHz.
 
 In my configuration of the hAP ac, this basically implied changing it to:
@@ -747,7 +753,7 @@ Now, having an understanding of how to read it, these 2 lines are interesting:
 (5630 - 5650 @ 160), (6, 22), (0 ms), DFS, AUTO-BW, NO-HT40PLUS, NO-320MHZ, PASSIVE-SCAN
 ```
 
-It basically states that my card has the rule `NO-HT40PLUS` on channel `128` (5630 - 5650, the center is 5640). `HT40` is a 40 MHz channel and `PLUS` is the extension channel going above, so it doesn't allow a main channel `128` with the extension channel above: 128 + 132. BUT it does allow `128` with the extension channel below: 124 + 128.
+It basically states that my card has the rule `NO-HT40PLUS` on channel `128` (5630 - 5650, the center is 5640). `HT40` is a 40 MHz channel and `PLUS` is the extension channel going above, so it doesn't allow a main channel `128` with the extension channel above: 128 + 132. BUT it does allow `128` with the extension channel below: 124 + 128. In MikroTik words: on `128`, `Ce` is NOT allowed, but `eC` is.
 Every time I observed my card crash, it was likely because the AP was on `128` with the extra width {{< big_text >}}above{{< /big_text >}} (128 + 132).
 
 {{< image src="/images/blog/wifi_dfs_linux/crash_128_132.png" position="center" style="border-radius: 8px;" >}}
@@ -772,7 +778,7 @@ Happy new year and happy hacking & debugging 😄🎉!
 * [Terminal Doppler Weather Radar](https://en.wikipedia.org/wiki/Terminal_Doppler_Weather_Radar)
 * [Simultaneous Authentication of Equals (SAE)](https://en.wikipedia.org/wiki/Simultaneous_Authentication_of_Equals)
 * [Medium Access Control (MAC)](https://en.wikipedia.org/wiki/Medium_access_control)
-* [LMAC & UMAC (Nordic)](https://developer.nordicsemi.com/nRF_Connect_SDK/doc-legacy/latest/nrfxlib/nrf_wifi/doc/layers/overview.html)
+* [LMAC & UMAC (Mango 802.11)](https://support.mangocomm.com/docs/wlan-user-guide-v2/mac/index.html)
 * [Linux regdb: Germany](https://git.kernel.org/pub/scm/linux/kernel/git/wens/wireless-regdb.git/tree/db.txt?h=master-2026-12-31#n611)
 * [Linux regdb: Uruguay](https://git.kernel.org/pub/scm/linux/kernel/git/wens/wireless-regdb.git/tree/db.txt?h=master-2026-12-31#n2222)
 
